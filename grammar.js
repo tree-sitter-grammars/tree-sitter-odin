@@ -922,7 +922,17 @@ module.exports = grammar({
       ));
     },
 
-    string: $ => choice($._string_literal, $._raw_string_literal),
+    string: $ => choice($._string_literal, $._raw_string_literal, $._multiline_string_literal),
+
+    _multiline_string_literal: $ => seq(
+      '"""',
+      repeat(choice(
+        $.string_content,
+        $.escape_sequence,
+      )),
+      '"""',
+    ),
+
 
     _string_literal: $ => seq(
       '"',
