@@ -1,0 +1,121 @@
+================================================================================
+Do statement bodies in else branches
+================================================================================
+
+f :: proc(a, b: bool) {
+    if a do g()
+    else if b do h()
+    else do i()
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier)
+          (type
+            (identifier))))
+      (block
+        (if_statement
+          (identifier)
+          (call_expression
+            (identifier))
+          (else_if_clause
+            (identifier)
+            (call_expression
+              (identifier)))
+          (else_clause
+            (call_expression
+              (identifier))))))))
+
+================================================================================
+Semicolons before else branches
+================================================================================
+
+g :: proc(a, b: bool) {
+    if a do g(); else if b do h(); else do i()
+    if a do g(); else do i()
+    if a do g();
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier)
+          (type
+            (identifier))))
+      (block
+        (if_statement
+          (identifier)
+          (call_expression
+            (identifier))
+          (else_if_clause
+            (identifier)
+            (call_expression
+              (identifier)))
+          (else_clause
+            (call_expression
+              (identifier))))
+        (if_statement
+          (identifier)
+          (call_expression
+            (identifier))
+          (else_clause
+            (call_expression
+              (identifier))))
+        (if_statement
+          (identifier)
+          (call_expression
+            (identifier)))))))
+
+================================================================================
+Do statement body in an else when branch
+================================================================================
+
+p :: proc() -> string {
+    when ODIN_OS == .Darwin do return "darwin"
+    else when ODIN_OS == .Linux do return "linux"
+    else do return "unknown"
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (parameters)
+      (type
+        (identifier))
+      (block
+        (when_statement
+          (binary_expression
+            (identifier)
+            (member_expression
+              (identifier)))
+          (return_statement
+            (string
+              (string_content)))
+          (else_when_clause
+            (binary_expression
+              (identifier)
+              (member_expression
+                (identifier)))
+            (return_statement
+              (string
+                (string_content))))
+          (else_clause
+            (return_statement
+              (string
+                (string_content)))))))))
