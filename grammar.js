@@ -41,6 +41,11 @@ module.exports = grammar({
     [$.array_type],
     // lol: size_of(Map_Cell(T){}.data) / size_of(T) when size_of(T) > 0 else 1
     [$._expression_no_tag, $.struct],
+    // a `;` after a `do` body may close the clause or the statement
+    // entry; both trees are the same
+    [$.else_if_clause],
+    [$.else_when_clause],
+    [$.else_clause],
   ],
 
   externals: $ => [
@@ -396,12 +401,14 @@ module.exports = grammar({
       field('condition', $.expression),
       choice(
         field('consequence', $.block),
-        seq('do', field('consequence', $.statement)),
+        seq('do', field('consequence', $.statement), optional(';')),
       ),
       repeat($.else_if_clause),
       optional($.else_clause),
     )),
 
+    // `;` after a `do` body is an empty statement (`if x do f(); else ...`).
+    // Taking it in the body keeps a lone `if x do f();` parseable.
     else_if_clause: $ => seq(
       'else',
       'if',
@@ -412,7 +419,7 @@ module.exports = grammar({
       field('condition', $.expression),
       choice(
         field('consequence', $.block),
-        seq('do', field('consequence', $.statement)),
+        seq('do', field('consequence', $.statement), optional(';')),
       ),
     ),
 
@@ -420,14 +427,14 @@ module.exports = grammar({
       'else',
       choice(
         field('consequence', $.block),
-        seq('do', field('consequence', $.statement)),
+        seq('do', field('consequence', $.statement), optional(';')),
       ),
     ),
 
     when_statement: $ => prec.right(seq(
       'when',
       $.expression,
-      choice($.block, seq('do', $.statement)),
+      choice($.block, seq('do', $.statement, optional(';'))),
       repeat($.else_when_clause),
       optional($.else_clause),
     )),
@@ -436,7 +443,7 @@ module.exports = grammar({
       'else',
       'when',
       $.expression,
-      $.block,
+      choice($.block, seq('do', $.statement, optional(';'))),
     ),
 
     for_statement: $ => seq(
