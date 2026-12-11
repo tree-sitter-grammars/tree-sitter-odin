@@ -893,7 +893,7 @@ module.exports = grammar({
       $.type,
       '{',
       optional(seq(
-        commaSep1($.expression),
+        commaSep1(seq($.expression, optional(seq('=', $.expression)))),
         optional(','),
       )),
       '}',
