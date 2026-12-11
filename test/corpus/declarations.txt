@@ -80,3 +80,27 @@ Build Tags
 
 (source_file
   (build_tag))
+
+================================================================================
+Variable declaration with an omitted type
+================================================================================
+
+f :: proc() {
+    x: = 3
+    y := x
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (parameters)
+      (block
+        (var_declaration
+          (identifier)
+          (number))
+        (assignment_statement
+          (identifier)
+          (identifier))))))

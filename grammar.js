@@ -512,7 +512,7 @@ module.exports = grammar({
       optional($.tag),
       choice(
         seq($.type, optional(seq(choice('=', ':'), commaSep1($.expression)))),
-        // seq('=', $.expression), // +2k state count no ty
+        seq('=', commaSep1($.expression)),
       ),
     )),
 
