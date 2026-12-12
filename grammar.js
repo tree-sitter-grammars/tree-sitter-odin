@@ -41,6 +41,7 @@ module.exports = grammar({
     [$.array_type],
     // lol: size_of(Map_Cell(T){}.data) / size_of(T) when size_of(T) > 0 else 1
     [$._expression_no_tag, $.struct],
+    [$._expression_no_tag, $.var_declaration],
   ],
 
   externals: $ => [
@@ -507,12 +508,20 @@ module.exports = grammar({
 
     var_declaration: $ => prec.right(seq(
       optional($.attributes),
-      commaSep1($.expression),
-      ':',
-      optional($.tag),
       choice(
-        seq($.type, optional(seq(choice('=', ':'), commaSep1($.expression)))),
-        // seq('=', $.expression), // +2k state count no ty
+        seq(
+          commaSep1($.expression),
+          ':',
+          optional($.tag),
+          $.type,
+          optional(seq(choice('=', ':'), commaSep1($.expression))),
+        ),
+        prec.dynamic(-1, seq(
+          commaSep1($.identifier),
+          ':',
+          '=',
+          commaSep1(choice($.expression, $.procedure)),
+        )),
       ),
     )),
 
