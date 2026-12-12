@@ -80,3 +80,35 @@ Build Tags
 
 (source_file
   (build_tag))
+
+====================
+Attribute list with trailing comma
+====================
+
+@(private, objc_implement, objc_class = "X", objc_superclass = NS.Object,)
+AppDelegate :: struct {
+    using _: NS.Object,
+}
+
+---
+
+(source_file
+  (struct_declaration
+    (attributes
+      (attribute
+        (identifier)
+        (identifier)
+        (identifier)
+        (string
+          (string_content))
+        (identifier)
+        (member_expression
+          (identifier)
+          (identifier))))
+    (identifier)
+    (field
+      (identifier)
+      (type
+        (field_type
+          (identifier)
+          (identifier))))))

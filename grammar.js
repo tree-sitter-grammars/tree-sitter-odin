@@ -278,6 +278,7 @@ module.exports = grammar({
         seq(
           '(',
           commaSep1(seq($.identifier, optional(seq('=', $.expression)))),
+          optional(','),
           ')',
         ),
       ),
