@@ -105,16 +105,25 @@ module.exports = grammar({
 
     import_declaration: $ => seq(
       optional($.attributes),
-      optional('foreign'),
-      'import',
-      optional(field('alias', $.identifier)),
       choice(
-        $.string,
         seq(
-          '{',
-          commaSep1(choice($.string, $.identifier)),
-          optional(','),
-          '}',
+          'import',
+          optional(field('alias', $.identifier)),
+          $.string,
+        ),
+        seq(
+          'foreign',
+          'import',
+          optional(field('alias', $.identifier)),
+          choice(
+            $.string,
+            seq(
+              '{',
+              commaSep1($.expression),
+              optional(','),
+              '}',
+            ),
+          ),
         ),
       ),
     ),

@@ -80,3 +80,142 @@ Build Tags
 
 (source_file
   (build_tag))
+
+====================
+Conditional foreign import entries
+====================
+
+foreign import lib {
+    "a.so" when ODIN_OS == .Darwin else "b.so",
+    "c.so",
+}
+
+---
+
+(source_file
+  (import_declaration
+    (identifier)
+    (ternary_expression
+      (string
+        (string_content))
+      (binary_expression
+        (identifier)
+        (member_expression
+          (identifier)))
+      (string
+        (string_content)))
+    (string
+      (string_content))))
+
+====================
+Chained conditional foreign import entries
+====================
+
+foreign import lib {
+    "a.so" when ODIN_OS == .Darwin else "b.so" when ODIN_OS == .Linux else "c.so",
+}
+
+---
+
+(source_file
+  (import_declaration
+    (identifier)
+    (ternary_expression
+      (ternary_expression
+        (string
+          (string_content))
+        (binary_expression
+          (identifier)
+          (member_expression
+            (identifier)))
+        (string
+          (string_content)))
+      (binary_expression
+        (identifier)
+        (member_expression
+          (identifier)))
+      (string
+        (string_content)))))
+
+====================
+Parenthesized conditional foreign import entries
+====================
+
+foreign import lib {
+    ("a.so" when ODIN_OS == .Darwin else "b.so") when ODIN_ARCH == .amd64 else "c.so",
+    "a.so" when ODIN_OS == .Darwin else ("b.so" when ODIN_OS == .Linux else "c.so"),
+}
+
+---
+
+(source_file
+  (import_declaration
+    (identifier)
+    (ternary_expression
+      (parenthesized_expression
+        (ternary_expression
+          (string
+            (string_content))
+          (binary_expression
+            (identifier)
+            (member_expression
+              (identifier)))
+          (string
+            (string_content))))
+      (binary_expression
+        (identifier)
+        (member_expression
+          (identifier)))
+      (string
+        (string_content)))
+    (ternary_expression
+      (string
+        (string_content))
+      (binary_expression
+        (identifier)
+        (member_expression
+          (identifier)))
+      (parenthesized_expression
+        (ternary_expression
+          (string
+            (string_content))
+          (binary_expression
+            (identifier)
+            (member_expression
+              (identifier)))
+          (string
+            (string_content)))))))
+
+====================
+Expression foreign import entries
+====================
+
+foreign import lib {
+    "a" + ".so",
+    ("b.so"),
+}
+
+---
+
+(source_file
+  (import_declaration
+    (identifier)
+    (binary_expression
+      (string
+        (string_content))
+      (string
+        (string_content)))
+    (parenthesized_expression
+      (string
+        (string_content)))))
+
+====================
+Plain import brace list
+:error
+====================
+
+import lib {
+    "a.so",
+}
+
+---
