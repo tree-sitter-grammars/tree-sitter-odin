@@ -150,6 +150,7 @@ module.exports = grammar({
       '"std"',
       '"cdecl"',
       '"c"',
+      '"com"',
       '"fastcall"',
       '"fast"',
       '"none"',
