@@ -33,7 +33,7 @@ const PREC = {
   VARIADIC: 20,
 };
 
-module.exports = grammar({
+export default grammar({
   name: 'odin',
 
   conflicts: $ => [
@@ -996,7 +996,7 @@ module.exports = grammar({
   },
 });
 
-module.exports.PREC = PREC;
+export {PREC};
 
 /**
  * Creates a rule to optionally match one or more of the rules separated by a comma
