@@ -27,8 +27,12 @@ jobs:
       - name: Run tests
         uses: tree-sitter/parser-test-action@v3
       - name: Set up examples
-        run: |-
-          git clone https://github.com/odin-lang/Odin examples/Odin --single-branch --depth=1 --filter=blob:none
+        uses: actions/checkout@v7
+        with:
+          repository: odin-lang/Odin
+          ref: 28e226381d3ebe20b70d13c0ea46a7183d59d65e
+          path: examples/Odin
+          filter: blob:none
       - name: Parse examples
         id: examples
         uses: tree-sitter/parse-action@v5
