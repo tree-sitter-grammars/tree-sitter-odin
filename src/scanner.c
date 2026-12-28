@@ -1,6 +1,5 @@
 #include "tree_sitter/parser.h"
 
-#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
 #include <wctype.h>
@@ -65,7 +64,7 @@ bool tree_sitter_odin_external_scanner_scan(void *payload, TSLexer *lexer, const
                             goto newline;
                         }
                         lexer->mark_end(lexer);
-                        if (!isdigit(lexer->lookahead) && (found_number_after_decimal || found_number_before_decimal)) {
+                        if (!iswdigit(lexer->lookahead) && (found_number_after_decimal || found_number_before_decimal)) {
                             lexer->result_symbol = FLOAT;
                             return true;
                         }
@@ -107,7 +106,7 @@ bool tree_sitter_odin_external_scanner_scan(void *payload, TSLexer *lexer, const
                     }
                     break;
                 default:
-                    if (lexer->lookahead <= 255 && isdigit(lexer->lookahead)) {
+                    if (iswdigit(lexer->lookahead)) {
                         advance(lexer);
                         if (found_decimal) {
                             found_number_after_decimal = true;
