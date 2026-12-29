@@ -150,6 +150,7 @@ export default grammar({
       '"std"',
       '"cdecl"',
       '"c"',
+      '"com"',
       '"fastcall"',
       '"fast"',
       '"none"',
@@ -996,7 +997,7 @@ export default grammar({
   },
 });
 
-export {PREC};
+export { PREC };
 
 /**
  * Creates a rule to optionally match one or more of the rules separated by a comma
