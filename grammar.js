@@ -150,6 +150,7 @@ export default grammar({
       '"std"',
       '"cdecl"',
       '"c"',
+      '"com"',
       '"fastcall"',
       '"fast"',
       '"none"',

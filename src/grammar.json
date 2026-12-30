@@ -606,6 +606,10 @@
         },
         {
           "type": "STRING",
+          "value": "\"com\""
+        },
+        {
+          "type": "STRING",
           "value": "\"fastcall\""
         },
         {
