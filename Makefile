@@ -1,6 +1,6 @@
 LANGUAGE_NAME := tree-sitter-odin
 HOMEPAGE_URL := https://github.com/tree-sitter-grammars/tree-sitter-odin
-VERSION := 1.3.0
+VERSION := 2.0.0
 DESCRIPTION := Odin grammar for tree-sitter
 
 # repository
