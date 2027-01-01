@@ -629,7 +629,7 @@ export default grammar({
       optional(seq(
         commaSep1(seq(
           field('argument', choice($.expression, $.array_type, $.struct_type, $.pointer_type, $.procedure)),
-          optional(seq('=', choice($.expression))),
+          optional(seq('=', choice($.expression, $.procedure))),
         )),
         optional(','),
       )),

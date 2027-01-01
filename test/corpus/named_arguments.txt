@@ -1,0 +1,64 @@
+=======================================
+Anonymous proc in a named argument
+=======================================
+
+package p
+
+main :: proc() {
+	f(cb = proc() {return})
+}
+
+---
+
+(source_file
+  (package_declaration
+    (identifier))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (parameters)
+      (block
+        (call_expression
+          function: (identifier)
+          argument: (identifier)
+          (procedure
+            (parameters)
+            (block
+              (return_statement))))))))
+
+====================================================
+Anonymous proc in a named argument followed by another
+====================================================
+
+package p
+
+main :: proc() {
+	f(cb = proc() {return}, x = 1)
+	g(proc() {return})
+}
+
+---
+
+(source_file
+  (package_declaration
+    (identifier))
+  (procedure_declaration
+    (identifier)
+    (procedure
+      (parameters)
+      (block
+        (call_expression
+          function: (identifier)
+          argument: (identifier)
+          (procedure
+            (parameters)
+            (block
+              (return_statement)))
+          argument: (identifier)
+          (number))
+        (call_expression
+          function: (identifier)
+          argument: (procedure
+            (parameters)
+            (block
+              (return_statement))))))))
